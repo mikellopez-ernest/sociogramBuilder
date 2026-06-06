@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <base target="_top">
+    <?!= include('Stylesheet'); ?>
+  </head>
+  <body>
+    <main>
+      <h1>Nou sociograma - <?= className ?></h1>
+      <div class="panel">
+        <? if (errorMessage) { ?>
+          <div class="error"><?= errorMessage ?></div>
+        <? } ?>
+        <form method="post" action="<?= ScriptApp.getService().getUrl() ?>" target="_top" id="studentNamesForm">
+          <input type="hidden" name="action" value="createForm">
+          <input type="hidden" name="className" value="<?= className ?>">
+
+          <label for="studentNames">Noms dels alumnes</label>
+          <textarea id="studentNames" name="studentNames" required placeholder="Un nom per línia"></textarea>
+          <p class="muted">El formulari generat recollirà el correu verificat de cada resposta.</p>
+
+          <div class="actions">
+            <button type="submit">Crear formulari</button>
+            <a class="button secondary" href="<?= ScriptApp.getService().getUrl() ?>">Tornar</a>
+          </div>
+        </form>
+      </div>
+    </main>
+    <div class="progress-overlay" id="progressOverlay">
+      <div class="panel">Creant el formulari i el full de respostes. Això pot trigar una mica.</div>
+    </div>
+    <script>
+      document.getElementById('studentNamesForm').addEventListener('submit', (event) => {
+        document.getElementById('progressOverlay').classList.add('is-visible');
+        event.currentTarget.querySelector('button[type="submit"]').disabled = true;
+      });
+    </script>
+  </body>
+</html>

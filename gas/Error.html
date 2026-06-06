@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+  <head>
+    <base target="_top">
+    <?!= include('Stylesheet'); ?>
+  </head>
+  <body>
+    <main>
+      <h1>No s'ha pogut completar l'acció</h1>
+      <div class="error"><?= message ?></div>
+      <a class="button" href="<?= ScriptApp.getService().getUrl() ?>">Tornar al panell</a>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head>
+    <base target="_top">
+    <?!= include('Stylesheet'); ?>
+  </head>
+  <body>
+    <main>
+      <h1>Sociograma creat - <?= className ?></h1>
+      <div class="panel">
+        <p>El formulari i el full de respostes s'han creat correctament.</p>
+        <p><strong>Formulari:</strong> <a href="<?= formPublicLink ?>" target="_blank" rel="noopener"><?= formPublicLink ?></a></p>
+        <p><strong>Respostes:</strong> <a href="<?= spreadsheetReadLink ?>" target="_blank" rel="noopener"><?= spreadsheetReadLink ?></a></p>
+        <div class="actions">
+          <a class="button" href="<?= ScriptApp.getService().getUrl() ?>">Tornar al panell</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
+

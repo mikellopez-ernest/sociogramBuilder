@@ -1,0 +1,105 @@
+{
+  "id": "coneguem_millor_registry_report",
+  "purpose": "Define the registry spreadsheet database and final report generation workflow.",
+  "constants": {
+    "DATABASE_SPREADSHEET_ID": {
+      "type": "google_spreadsheet_id",
+      "required": true
+    },
+    "PROMPT_FILE_ID": {
+      "type": "google_drive_file_id",
+      "required": true,
+      "fileFormat": "plain_text_prompt"
+    },
+    "SOCIOGRAMS_ROOT_FOLDER_ID": {
+      "type": "google_drive_folder_id",
+      "required": true
+    },
+    "GEMINI_API_KEY": {
+      "type": "secret",
+      "required": true,
+      "storage": "script_properties",
+      "visibility": "server_side_only"
+    }
+  },
+  "database": {
+    "type": "google_spreadsheet",
+    "idConstant": "DATABASE_SPREADSHEET_ID",
+    "sheetName": "sociograms",
+    "columns": [
+      {
+        "name": "className",
+        "required": true,
+        "unique": true
+      },
+      {
+        "name": "formPublicLink",
+        "required": true
+      },
+      {
+        "name": "formId",
+        "required": true,
+        "visibility": "internal"
+      },
+      {
+        "name": "spreadsheetReadLink",
+        "required": true,
+        "accessMode": "read"
+      },
+      {
+        "name": "responseSpreadsheetId",
+        "required": true,
+        "visibility": "internal"
+      },
+      {
+        "name": "reportReadLink",
+        "required": false,
+        "accessMode": "read",
+        "blankUntilReportCreated": true
+      },
+      {
+        "name": "reportDocId",
+        "required": false,
+        "visibility": "internal",
+        "blankUntilReportCreated": true
+      },
+      {
+        "name": "classFolderId",
+        "required": true,
+        "visibility": "internal"
+      }
+    ]
+  },
+  "reportGeneration": {
+    "inputSources": [
+      "registry row for className",
+      "full response spreadsheet",
+      "prompt text from PROMPT_FILE_ID"
+    ],
+    "aiProvider": "gemini",
+    "model": "gemini-2.5-flash",
+    "apiKeyConstant": "GEMINI_API_KEY",
+    "promptAssembly": {
+      "includePromptFileText": true,
+      "includeFullResponseSpreadsheet": true,
+      "includeClassName": true,
+      "expectedOutput": "markdown"
+    },
+    "output": {
+      "type": "google_doc",
+      "sourceContent": "markdown",
+      "markdownConversion": "server_side_documentapp_conversion",
+      "titleTemplate": "Sociograma - {{className}}",
+      "targetFolder": "class folder inside SOCIOGRAMS_ROOT_FOLDER_ID",
+      "shareReadableWithOrganization": true,
+      "writeBackColumns": [
+        "reportReadLink",
+        "reportDocId"
+      ]
+    },
+    "idempotency": {
+      "doNotCreateIfReportReadLinkExists": true,
+      "doNotOverwriteExistingReportReadLink": true
+    }
+  }
+}

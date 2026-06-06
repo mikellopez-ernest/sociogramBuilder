@@ -1,0 +1,199 @@
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --border: #d8dde6;
+    --text: #172033;
+    --muted: #5f6b7a;
+    --primary: #1267b1;
+    --primary-dark: #0c4f89;
+    --danger: #b42318;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.5 Arial, sans-serif;
+  }
+
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 18px 48px;
+  }
+
+  h1 {
+    margin: 0 0 18px;
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  th,
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  th {
+    background: #eef2f7;
+    font-weight: 700;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+
+  a {
+    color: var(--primary);
+  }
+
+  button,
+  .button {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    background: var(--primary);
+    color: #ffffff;
+    padding: 8px 12px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  button:hover,
+  .button:hover {
+    background: var(--primary-dark);
+  }
+
+  button.secondary,
+  .button.secondary {
+    background: #ffffff;
+    color: var(--primary);
+  }
+
+  button[disabled] {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  label {
+    display: block;
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+
+  input[type="text"],
+  textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font: inherit;
+  }
+
+  textarea {
+    min-height: 340px;
+    resize: vertical;
+  }
+
+  .message {
+    margin: 0 0 16px;
+    border: 1px solid #9ec5fe;
+    background: #eef6ff;
+    color: #143d66;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+
+  .error {
+    margin: 0 0 16px;
+    border: 1px solid #f2b8b5;
+    background: #fff1f0;
+    color: var(--danger);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .modal {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0;
+    width: min(460px, calc(100vw - 32px));
+  }
+
+  .modal::backdrop {
+    background: rgba(23, 32, 51, 0.45);
+  }
+
+  .modal-body {
+    padding: 18px;
+  }
+
+  .progress-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(246, 247, 249, 0.74);
+    z-index: 10;
+  }
+
+  .progress-overlay.is-visible {
+    display: flex;
+  }
+</style>
+

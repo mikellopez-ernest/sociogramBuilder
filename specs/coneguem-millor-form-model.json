@@ -1,0 +1,246 @@
+{
+  "id": "coneguem_millor_la_classe",
+  "title": "Coneguem millor la classe",
+  "titleTemplate": "Coneguem millor la classe - {{className}}",
+  "description": "Aquest qüestionari ens ajudarà a entendre millor com funciona el grup classe i a millorar la convivència i el treball entre tots.\n\nNo hi ha respostes correctes o incorrectes: és important contestar amb sinceritat i respecte. Les respostes seran confidencials i només s’utilitzaran per ajudar a fer que la classe funcioni millor.\n\nGràcies per la vostra participació.",
+  "sourcePdf": "/Users/mikellopez/Downloads/Coneguem millor la classe.pdf",
+  "className": {
+    "source": "runtime_input",
+    "format": "free_text",
+    "strictPatternValidation": false,
+    "courseOrdinals": {
+      "1": "1r",
+      "2": "2n",
+      "3": "3r",
+      "4": "4t"
+    },
+    "examples": [
+      "1rB",
+      "2nA",
+      "3rC",
+      "4tD"
+    ]
+  },
+  "responsePolicy": {
+    "collectEmail": true,
+    "verifiedEmailRequired": true,
+    "emailCollectionMode": "automatic_from_logged_in_google_account",
+    "doNotAddEmailQuestion": true,
+    "limitOneResponsePerUser": true,
+    "requiresOrganizationLogin": true,
+    "emailPurpose": "Required respondent identifier for the class social-behaviour study and response analysis."
+  },
+  "publishing": {
+    "publishImmediately": true,
+    "responderAccess": "organization",
+    "returnedResponderUrl": true,
+    "returnedEditUrl": false
+  },
+  "responseDestination": {
+    "type": "spreadsheet",
+    "createOnFormCreation": true,
+    "shareReadableWithOrganization": true,
+    "returnedSpreadsheetUrl": true,
+    "rawResponsesOnly": true,
+    "computedAnalysisTabs": false
+  },
+  "studentList": {
+    "source": "runtime_input",
+    "normalization": {
+      "trimWhitespace": true,
+      "dropBlankLines": true,
+      "dedupeExactMatches": true,
+      "preserveInputOrder": true
+    },
+    "choiceUse": "Every sociometric dropdown uses the full normalized student list as its choices.",
+    "allowSelfSelection": true,
+    "preventDuplicateSelectionsWithinSection": false,
+    "validationScope": "Self-selection and duplicate selections are allowed at form submission time. They will be handled later during response analysis."
+  },
+  "sections": [
+    {
+      "id": "treball",
+      "title": "TREBALL. Amb quin company/a t’agrada més treballar?",
+      "description": "Introdueix els tres companys/es amb els quals t'agrada més treballar. La primera opció és la persona amb qui més t'agrada.",
+      "questions": [
+        {
+          "id": "treball_1",
+          "title": "TREBALL. Amb quin company/a t’agrada més treballar?",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        },
+        {
+          "id": "treball_2",
+          "title": "2a opció",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        },
+        {
+          "id": "treball_3",
+          "title": "3a opció",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        }
+      ]
+    },
+    {
+      "id": "relacions",
+      "title": "RELACIONS. Amb quins 3 companys/es t’ho passes millor a l’hora del pati o en activitats lliures",
+      "description": "Introdueix els tres companys/es amb els quals passes més estona. La primera opció és la persona amb qui més temps passes.",
+      "questions": [
+        {
+          "id": "relacions_1",
+          "title": "RELACIONS. Amb quins 3 companys/es t’ho passes millor a l’hora del pati o en activitats lliures",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        },
+        {
+          "id": "relacions_2",
+          "title": "2a opció",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        },
+        {
+          "id": "relacions_3",
+          "title": "3a opció",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        }
+      ]
+    },
+    {
+      "id": "suport",
+      "title": "SUPORT. Si tinguessis un problema a l’institut, a quins companys/es demanaries ajuda?",
+      "description": "Introdueix els tres companys/es amb els quals comptes quan necessites alguna cosa. La primera opció és la persona de més confiança.",
+      "questions": [
+        {
+          "id": "suport_1",
+          "title": "SUPORT. Si tinguessis un problema a l’institut, a quins companys/es demanaries ajuda?",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        },
+        {
+          "id": "suport_2",
+          "title": "2a opció",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        },
+        {
+          "id": "suport_3",
+          "title": "3a opció",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        }
+      ]
+    },
+    {
+      "id": "ajuda",
+      "title": "AJUDA. Qui creus que ajuda més als altres a classe?",
+      "description": "Quin són els companys/es que sempre estan quan algun altre el necessita?",
+      "questions": [
+        {
+          "id": "ajuda_1",
+          "title": "AJUDA. Qui creus que ajuda més als altres a classe?",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        },
+        {
+          "id": "ajuda_2",
+          "title": "2a opció",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        },
+        {
+          "id": "ajuda_3",
+          "title": "3a opció",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        }
+      ]
+    },
+    {
+      "id": "benestar",
+      "title": "BENESTAR. Qui creus que fa sentir bé els altres?",
+      "description": "Quins són els companys/es que ajuden més a què tothom es pugui sentir bé?",
+      "questions": [
+        {
+          "id": "benestar_1",
+          "title": "BENESTAR. Qui creus que fa sentir bé els altres?",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        },
+        {
+          "id": "benestar_2",
+          "title": "2a opció",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        },
+        {
+          "id": "benestar_3",
+          "title": "3a opció",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        }
+      ]
+    },
+    {
+      "id": "dificultat_treball",
+      "title": "Amb qui et costa més treballar?",
+      "description": "Amb quins companys/es no hi ha química, i prefereixes que no et toqui en el mateix grup?",
+      "questions": [
+        {
+          "id": "dificultat_treball_1",
+          "title": "Amb qui et costa més treballar?",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        },
+        {
+          "id": "dificultat_treball_2",
+          "title": "2a opció",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        },
+        {
+          "id": "dificultat_treball_3",
+          "title": "3a opció",
+          "type": "dropdown",
+          "required": true,
+          "choices": "studentList"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "title": "Ja està tot!",
+      "description": "Moltes gràcies per respondre amb sinceritat. Et recordem que aquest qüestionari és anònim, i ens servirà per ajudar a millorar l'ambient de la classe.",
+      "questions": [
+        {
+          "id": "sinceritat",
+          "title": "He respost amb sinceritat aquest qüestionari i sóc conscient que els resultats només es faran servir per millorar l'ambient de la classe.",
+          "type": "multipleChoice",
+          "required": true,
+          "choices": [
+            "Sí"
+          ]
+        }
+      ]
+    }
+  ]
+}

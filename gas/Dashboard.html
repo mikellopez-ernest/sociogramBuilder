@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+  <head>
+    <base target="_top">
+    <?!= include('Stylesheet'); ?>
+  </head>
+  <body>
+    <main>
+      <div class="toolbar">
+        <h1>Sociogrames</h1>
+      </div>
+
+      <? if (message) { ?>
+        <div class="message"><?= message ?></div>
+      <? } ?>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Classe</th>
+            <th>Formulari</th>
+            <th>Respostes</th>
+            <th>Informe</th>
+          </tr>
+        </thead>
+        <tbody>
+          <? if (!rows.length) { ?>
+            <tr>
+              <td colspan="4" class="muted">Encara no hi ha sociogrames.</td>
+            </tr>
+          <? } ?>
+          <? rows.forEach(function(row) { ?>
+            <tr>
+              <td><?= row.className ?></td>
+              <td><a href="<?= row.formPublicLink ?>" target="_blank" rel="noopener">Obrir formulari</a></td>
+              <td><a href="<?= row.spreadsheetReadLink ?>" target="_blank" rel="noopener">Veure respostes</a></td>
+              <td>
+                <? if (row.reportReadLink) { ?>
+                  <a href="<?= row.reportReadLink ?>" target="_blank" rel="noopener">Veure informe</a>
+                <? } else { ?>
+                  <form method="post" action="<?= ScriptApp.getService().getUrl() ?>" target="_top" class="report-form">
+                    <input type="hidden" name="action" value="createReport">
+                    <input type="hidden" name="className" value="<?= row.className ?>">
+                    <button type="submit">Crear informe</button>
+                  </form>
+                <? } ?>
+              </td>
+            </tr>
+          <? }); ?>
+        </tbody>
+      </table>
+
+      <div class="actions">
+        <button type="button" id="newSociogramButton">Crear nou sociograma</button>
+      </div>
+    </main>
+
+    <dialog class="modal" id="newSociogramDialog">
+      <form method="post" action="<?= ScriptApp.getService().getUrl() ?>" target="_top" class="modal-body" id="newSociogramForm">
+        <h2>Nou sociograma</h2>
+        <label for="className">Nom de la classe</label>
+        <input id="className" name="className" type="text" required>
+        <div class="actions">
+          <button type="submit">Continuar</button>
+          <button type="button" class="secondary" id="cancelDialogButton">Cancel·lar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="progress-overlay" id="progressOverlay">
+      <div class="panel" id="progressMessage">Treballant. Això pot trigar una mica.</div>
+    </div>
+
+    <script>
+      const dialog = document.getElementById('newSociogramDialog');
+      const progressOverlay = document.getElementById('progressOverlay');
+      const progressMessage = document.getElementById('progressMessage');
+      document.getElementById('newSociogramButton').addEventListener('click', () => dialog.showModal());
+      document.getElementById('cancelDialogButton').addEventListener('click', () => dialog.close());
+
+      document.getElementById('newSociogramForm').addEventListener('submit', (event) => {
+        progressMessage.textContent = 'Preparant la pàgina per introduir alumnes.';
+        progressOverlay.classList.add('is-visible');
+        event.currentTarget.querySelector('button[type="submit"]').disabled = true;
+      });
+
+      document.querySelectorAll('.report-form').forEach((form) => {
+        form.addEventListener('submit', () => {
+          progressMessage.textContent = "Generant l'informe. Això pot trigar una mica.";
+          progressOverlay.classList.add('is-visible');
+          form.querySelector('button').disabled = true;
+        });
+      });
+    </script>
+  </body>
+</html>

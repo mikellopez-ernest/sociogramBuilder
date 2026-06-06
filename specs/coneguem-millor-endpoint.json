@@ -1,0 +1,254 @@
+{
+  "id": "coneguem_millor_endpoint",
+  "runtime": "google_apps_script_web_app",
+  "entrypoints": [
+    "doGet",
+    "doPost"
+  ],
+  "purpose": "Render a sociogram dashboard from a registry spreadsheet, create new Google Forms from student names, and create final reports from response spreadsheets.",
+  "formModelSpec": "specs/coneguem-millor-form-model.json",
+  "registryAndReportSpec": "specs/coneguem-millor-registry-report.json",
+  "constants": [
+    {
+      "name": "DATABASE_SPREADSHEET_ID",
+      "purpose": "Google Sheets ID for the registry database."
+    },
+    {
+      "name": "PROMPT_FILE_ID",
+      "purpose": "Google Drive file ID for the text prompt used to generate reports."
+    },
+    {
+      "name": "SOCIOGRAMS_ROOT_FOLDER_ID",
+      "purpose": "Google Drive folder ID for the parent folder containing all generated class sociogram folders."
+    }
+  ],
+  "scriptProperties": [
+    {
+      "name": "GEMINI_API_KEY",
+      "purpose": "Server-side API key used by Apps Script to call the Gemini API. It must never be rendered into client HTML or committed to source."
+    }
+  ],
+  "states": [
+    {
+      "id": "dashboard",
+      "trigger": {
+        "method": "GET"
+      },
+      "dataSource": {
+        "type": "spreadsheet",
+        "idConstant": "DATABASE_SPREADSHEET_ID"
+      },
+      "response": {
+        "type": "html",
+        "page": "dashboard",
+        "tableColumns": [
+          "className",
+          "formPublicLink",
+          "spreadsheetReadLink",
+          "reportReadLinkOrCreateButton"
+        ],
+        "actions": [
+          {
+            "id": "newSociogram",
+            "type": "button",
+            "behavior": "Open a popup/modal asking for className."
+          },
+          {
+            "id": "createReport",
+            "type": "row_button",
+            "visibleWhen": "reportReadLink is blank",
+            "method": "POST",
+            "progressFeedback": true,
+            "progressMessage": "Generating report. This can take a while.",
+            "fields": {
+              "action": "createReport",
+              "className": "row className"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "enter_students",
+      "trigger": {
+        "method": "POST",
+        "requiredFields": [
+          "className"
+        ],
+        "fieldValues": {
+          "action": "startSociogram or blank"
+        }
+      },
+      "validation": {
+        "className": {
+          "required": true,
+          "trimWhitespace": true,
+          "freeText": true,
+          "strictPatternValidation": false,
+          "mustNotAlreadyExistInDatabase": true
+        }
+      },
+      "response": {
+        "type": "html",
+        "page": "student_names_form",
+        "fields": [
+          {
+            "name": "className",
+            "type": "hidden",
+            "value": "normalized className from POST"
+          },
+          {
+            "name": "studentNames",
+            "type": "textarea",
+            "inputFormat": "one student name per line",
+            "required": true
+          },
+          {
+            "name": "action",
+            "type": "hidden",
+            "value": "createForm"
+          }
+        ],
+        "submit": {
+          "method": "POST",
+          "target": "same web app URL"
+        }
+      }
+    },
+    {
+      "id": "create_form",
+      "trigger": {
+        "method": "POST",
+        "requiredFields": [
+          "action",
+          "className",
+          "studentNames"
+        ],
+        "fieldValues": {
+          "action": "createForm"
+        }
+      },
+      "validation": {
+        "className": {
+          "required": true,
+          "trimWhitespace": true,
+          "freeText": true,
+          "strictPatternValidation": false,
+          "mustNotAlreadyExistInDatabase": true
+        },
+        "studentNames": {
+          "required": true,
+          "format": "one student name per line",
+          "normalization": {
+            "trimWhitespace": true,
+            "dropBlankLines": true,
+            "dedupeExactMatches": true,
+            "preserveInputOrder": true
+          },
+          "minimumCount": 1
+        }
+      },
+      "effects": [
+        "Check whether normalized className already exists in the registry database and abort if it exists.",
+        "Generate a Google Form using the form model spec and normalized className.",
+        "Create and link a raw response spreadsheet.",
+        "Create a class folder inside SOCIOGRAMS_ROOT_FOLDER_ID and move the generated form and response spreadsheet into it.",
+        "Publish the form for organization responders.",
+        "Share the response spreadsheet as organization-readable.",
+        "Append a registry database row with className, internal resource ids, form public link, spreadsheet read link, and a blank report read link."
+      ],
+      "ownership": {
+        "scriptOwnerCreatesResources": true,
+        "formOwner": "script_owner",
+        "spreadsheetOwner": "script_owner",
+        "reportOwner": "script_owner",
+        "targetFolder": "class folder inside SOCIOGRAMS_ROOT_FOLDER_ID"
+      },
+      "response": {
+        "type": "html",
+        "page": "generated_urls",
+        "returnedUrls": [
+          {
+            "id": "responderUrl",
+            "label": "Public form URL",
+            "purpose": "URL for organization users to fill in the generated form."
+          },
+          {
+            "id": "spreadsheetUrl",
+            "label": "Response spreadsheet URL",
+            "purpose": "URL for organization users to read the raw response spreadsheet."
+          }
+        ],
+        "linksBackToDashboard": true,
+        "excludedUrls": [
+          "form edit/admin URL"
+        ]
+      }
+    },
+    {
+      "id": "create_report",
+      "trigger": {
+        "method": "POST",
+        "requiredFields": [
+          "action",
+          "className"
+        ],
+        "fieldValues": {
+          "action": "createReport"
+        }
+      },
+      "validation": {
+        "className": {
+          "required": true,
+          "mustExistInDatabase": true
+        },
+        "reportReadLink": {
+          "mustBeBlank": true
+        },
+        "spreadsheetReadLink": {
+          "mustExist": true
+        },
+        "responseSpreadsheetId": {
+          "mustExist": true
+        }
+      },
+      "effects": [
+        "Read the row for className from the registry database.",
+        "Read the full response spreadsheet for that class using the internal responseSpreadsheetId.",
+        "Read the prompt text file from Google Drive using PROMPT_FILE_ID.",
+        "Send the prompt and full response spreadsheet data to the Gemini API.",
+        "Receive markdown content.",
+        "Create a Google Docs final report from the markdown content with title Sociograma - {{className}}.",
+        "Move the Google Docs final report into the class folder inside SOCIOGRAMS_ROOT_FOLDER_ID.",
+        "Share the Google Doc as organization-readable.",
+        "Write the Google Doc id and read link back into the registry database row."
+      ],
+      "response": {
+        "type": "html",
+        "page": "dashboard",
+        "behavior": "Return or refresh the dashboard with the new report link visible.",
+        "progressFeedback": "The browser should show a busy/progress state while the report POST is running."
+      }
+    }
+  ],
+  "errorHandling": {
+    "invalidInitialPost": "Return an HTML error page explaining that className is required.",
+    "invalidCreateFormPost": "Return the student names form again with a validation message and submitted className preserved.",
+    "duplicateClassName": "Return an HTML error page explaining that a sociogram for this className already exists and do not create a new form or spreadsheet.",
+    "formCreationFailure": "Return an HTML error page with a short failure message and no partial URLs.",
+    "missingRegistryRow": "Return an HTML error page explaining that the requested className was not found.",
+    "reportAlreadyExists": "Return or refresh the dashboard and show the existing report link instead of creating a second report.",
+    "reportCreationFailure": "Return an HTML error page with a short failure message and do not overwrite the registry report link."
+  },
+  "security": {
+    "creatorPageAccess": "No additional creator login validation is required in the app because the deployed web app itself is restricted to company members.",
+    "geminiApiKeyStorage": "GEMINI_API_KEY is stored in Script Properties.",
+    "geminiApiKeyExposure": "GEMINI_API_KEY must only be used server-side and must not be sent to browser code."
+  },
+  "duplicatePrevention": {
+    "key": "normalized className",
+    "storage": "registry database spreadsheet",
+    "behavior": "If normalized className already exists, show an error and do not create a duplicate form.",
+    "recommendedConcurrencyControl": "Use LockService around database duplicate check, form creation, spreadsheet creation, and database row append."
+  }
+}
