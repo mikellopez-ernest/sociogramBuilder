@@ -1,4 +1,4 @@
-# Coneguem Millor Sociogram
+# Sociogram Builder!!
 
 Google Apps Script web app for creating and managing `Coneguem millor la classe` sociograms.
 
